@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bsqqd2ne5r4pj"]
+
+[ext_resource type="Texture2D" uid="uid://debto1qk5rjkq" path="res://sprites/tile_0104.png" id="1_72e8q"]
+[ext_resource type="PackedScene" uid="uid://do6ang2shj4x7" path="res://scenes/player.tscn" id="2_d2op2"]
+
+[node name="MainGame" type="Node2D" unique_id=1213556771]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=546809823]
+z_index = -100
+repeat_size = Vector2(18, 18)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1701481237]
+texture_repeat = 2
+texture = ExtResource("1_72e8q")
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 4000)
+
+[node name="Player" parent="." unique_id=1198592811 instance=ExtResource("2_d2op2")]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bn7o3iddc2b7b"]
+
+[sub_resource type="Gradient" id="Gradient_6aapk"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.99418604)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_phw26"]
+gradient = SubResource("Gradient_6aapk")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Projectile" type="Area2D" unique_id=567267233]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1935744021]
+texture = SubResource("GradientTexture2D_phw26")
