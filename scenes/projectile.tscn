@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bn7o3iddc2b7b"]
 
+[ext_resource type="Script" uid="uid://cxiiu4epm4y0p" path="res://scripts/projectile.gd" id="1_c8fcr"]
+
 [sub_resource type="Gradient" id="Gradient_6aapk"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.99418604)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_phw26"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ooqr4"]
 gradient = SubResource("Gradient_6aapk")
 width = 8
 height = 8
@@ -13,7 +14,18 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_6vnl0"]
+radius = 4.0
+
 [node name="Projectile" type="Area2D" unique_id=567267233]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_c8fcr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1935744021]
-texture = SubResource("GradientTexture2D_phw26")
+texture = SubResource("GradientTexture2D_ooqr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=903934704]
+shape = SubResource("CircleShape2D_6vnl0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
