@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4ju20a45jcjm"
-path="res://.godot/imported/creature-sheet-player.png-d622524a00bff07f6195b81c181b6751.ctex"
+path="res://.godot/imported/creature-sheet-player.png-a10558cd2896b63ac707d58f45028634.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/creature-sheet-player.png"
-dest_files=["res://.godot/imported/creature-sheet-player.png-d622524a00bff07f6195b81c181b6751.ctex"]
+source_file="res://player/creature-sheet-player.png"
+dest_files=["res://.godot/imported/creature-sheet-player.png-a10558cd2896b63ac707d58f45028634.ctex"]
 
 [params]
 

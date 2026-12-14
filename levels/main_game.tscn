@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsqqd2ne5r4pj"]
 
 [ext_resource type="Texture2D" uid="uid://debto1qk5rjkq" path="res://sprites/tile_0104.png" id="1_72e8q"]
-[ext_resource type="PackedScene" uid="uid://do6ang2shj4x7" path="res://scenes/player.tscn" id="2_d2op2"]
+[ext_resource type="PackedScene" uid="uid://do6ang2shj4x7" path="res://player/player.tscn" id="2_d2op2"]
 
 [node name="MainGame" type="Node2D" unique_id=1213556771]
 

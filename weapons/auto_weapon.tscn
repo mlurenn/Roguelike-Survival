@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dypny63dfln2y"]
+
+[ext_resource type="Script" uid="uid://bdgc12f4e0e7u" path="res://weapons/auto_weapon.gd" id="1_85rhq"]
+[ext_resource type="PackedScene" uid="uid://bn7o3iddc2b7b" path="res://weapons/projectile.tscn" id="2_0pdpo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c8fcr"]
+radius = 320.0
+
+[node name="AutoWeapon" type="Node2D" unique_id=142867808]
+script = ExtResource("1_85rhq")
+projectile_scene = ExtResource("2_0pdpo")
+projectile_speed = 100.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1573011000]
+wait_time = 0.3
+autostart = true
+
+[node name="RangeFinder" type="Area2D" parent="." unique_id=1933736553]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeFinder" unique_id=1799245016]
+shape = SubResource("CircleShape2D_c8fcr")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

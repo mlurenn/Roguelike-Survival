@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bn7o3iddc2b7b"]
 
-[ext_resource type="Script" uid="uid://cxiiu4epm4y0p" path="res://scripts/projectile.gd" id="1_c8fcr"]
+[ext_resource type="Script" uid="uid://cxiiu4epm4y0p" path="res://weapons/projectile.gd" id="1_c8fcr"]
 
 [sub_resource type="Gradient" id="Gradient_6aapk"]
 interpolation_mode = 1

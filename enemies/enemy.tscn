@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rou1io4c6lci"]
 
-[ext_resource type="Texture2D" uid="uid://cyty81dnsnbtb" path="res://sprites/creature-sheet-enemy.png" id="1_7p1mj"]
-[ext_resource type="Script" uid="uid://d1gl4rd0i8ijq" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://d1gl4rd0i8ijq" path="res://enemies/enemy.gd" id="1_7frlh"]
+[ext_resource type="Texture2D" uid="uid://cyty81dnsnbtb" path="res://enemies/creature-sheet-enemy.png" id="2_orwns"]
 
 [sub_resource type="Animation" id="Animation_md0e3"]
 length = 0.001
@@ -47,13 +47,13 @@ _data = {
 [node name="Enemy" type="CharacterBody2D" unique_id=1263543166]
 collision_layer = 2
 collision_mask = 3
-script = ExtResource("1_md0e3")
+script = ExtResource("1_7frlh")
 speed = 100.0
 stop_distance = 60.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=829374363]
 position = Vector2(0, -12)
-texture = ExtResource("1_7p1mj")
+texture = ExtResource("2_orwns")
 hframes = 4
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=837816007]

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyty81dnsnbtb"
-path="res://.godot/imported/creature-sheet-enemy.png-bca7ee05ff5c9bb3918d9abc5f777d26.ctex"
+path="res://.godot/imported/creature-sheet-enemy.png-6bd0065d853fa080206e2115bb680b87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/creature-sheet-enemy.png"
-dest_files=["res://.godot/imported/creature-sheet-enemy.png-bca7ee05ff5c9bb3918d9abc5f777d26.ctex"]
+source_file="res://enemies/creature-sheet-enemy.png"
+dest_files=["res://.godot/imported/creature-sheet-enemy.png-6bd0065d853fa080206e2115bb680b87.ctex"]
 
 [params]
 
