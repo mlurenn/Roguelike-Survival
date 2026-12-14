@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://b2exgbbjr46wh" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://dhofuu84gn7ji" path="res://scripts/mob_spawner.gd" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://rou1io4c6lci" path="res://scenes/enemy.tscn" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://bdgc12f4e0e7u" path="res://scripts/auto_weapon.gd" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://bn7o3iddc2b7b" path="res://scenes/projectile.tscn" id="6_tuyoq"]
 
 [sub_resource type="Animation" id="Animation_g2els"]
 length = 0.001
@@ -70,6 +72,9 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_c8fcr"]
+radius = 320.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1198592811]
 script = ExtResource("1_g2els")
 speed = 350.0
@@ -104,4 +109,21 @@ unique_name_in_owner = true
 position = Vector2(-718, -489)
 rotation = 0.0021097015
 
+[node name="AutoWeapon" type="Node2D" parent="." unique_id=857457826]
+script = ExtResource("5_qlg0r")
+projectile_scene = ExtResource("6_tuyoq")
+projectile_speed = 100.0
+
+[node name="Timer" type="Timer" parent="AutoWeapon" unique_id=56448505]
+wait_time = 0.3
+autostart = true
+
+[node name="RangeFinder" type="Area2D" parent="AutoWeapon" unique_id=719360829]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AutoWeapon/RangeFinder" unique_id=705440620]
+shape = SubResource("CircleShape2D_c8fcr")
+
 [connection signal="timeout" from="MobSpawner/Timer" to="MobSpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="AutoWeapon/Timer" to="AutoWeapon" method="_on_timer_timeout"]

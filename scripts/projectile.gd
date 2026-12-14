@@ -23,7 +23,7 @@ func delete_if_too_far(movement):
 
 func _on_body_entered(body: Node2D) -> void:
 	
-	# 'body' can only be an enemy, because teh projectile only masks Layer 2 (Enemy)
+	# 'body' can only be an enemy, because the projectile only masks Layer 2 (Enemy)
 	
 	# Calls func take_damage() for the hit enemy and deals 'damage' amount of damage
 	if body.has_method("take_damage"):
