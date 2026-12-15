@@ -42,14 +42,39 @@ offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="LevelUpPanel" unique_id=124163082]
+[node name="LevelUpContainer" type="VBoxContainer" parent="LevelUpPanel" unique_id=54269197]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LevelUpPanel/LevelUpContainer" unique_id=124163082]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "LEVEL UP"
 horizontal_alignment = 1
+
+[node name="PowerupsContainer" type="HBoxContainer" parent="LevelUpPanel/LevelUpContainer" unique_id=1116505669]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PowerupBtn1" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1877254107]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PowerupBtn2" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=853606477]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PowerupBtn3" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1488647976]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn1" to="." method="_on_powerup_btn_1_pressed"]
+[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn2" to="." method="_on_powerup_btn_2_pressed"]
+[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn3" to="." method="_on_powerup_btn_3_pressed"]
