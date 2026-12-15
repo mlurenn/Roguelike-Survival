@@ -5,7 +5,7 @@ extends Node2D
 @export var projectile_speed = 600.0
 @export var projectile_damage = 5
 
-@onready var range_finder = $RangeFinder
+@onready var range_finder: Area2D = $RangeFinder
 
 func _on_timer_timeout() -> void:
 	var enemies_in_range = get_enemies_in_range()
@@ -14,11 +14,11 @@ func _on_timer_timeout() -> void:
 		shoot(target)
 
 # Find all enemies in range of the player
-func get_enemies_in_range():
+func get_enemies_in_range() -> Array[Node2D]:
 	return range_finder.get_overlapping_bodies()
 
 # Find the closest enemy in a list of enemies
-func find_closest_enemy(enemies):
+func find_closest_enemy(enemies: Array[Enemy]) -> Enemy:
 	var target_enemy = null
 	var shortest_distance = INF # Start with 'infinite' distance
 	
@@ -30,7 +30,7 @@ func find_closest_enemy(enemies):
 			target_enemy = enemy
 	return target_enemy
 
-func shoot(target):
+func shoot(target: Enemy) -> void:
 	var new_projectile = projectile_scene.instantiate()
 	
 	# Set starting position to the weapons's position (global_position)
