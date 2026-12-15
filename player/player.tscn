@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d4ju20a45jcjm" path="res://player/creature-sheet-player.png" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://bjrsjrtrwayru" path="res://enemies/mob_spawner/mob_spawner.tscn" id="3_qjkh3"]
 [ext_resource type="PackedScene" uid="uid://dypny63dfln2y" path="res://weapons/auto_weapon.tscn" id="5_hg6s5"]
-[ext_resource type="Script" uid="uid://dnvcq0yhk01ud" path="res://player/health.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://dnvcq0yhk01ud" path="res://nodes/health.gd" id="5_qjkh3"]
 
 [sub_resource type="Animation" id="Animation_g2els"]
 length = 0.001
