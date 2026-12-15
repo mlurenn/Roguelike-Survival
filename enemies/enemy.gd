@@ -8,6 +8,7 @@ const OFFSET_RANGE = 100
 @export var speed = 300.0
 @export var stop_distance = 40.0
 @export var player_reference: CharacterBody2D
+@export var loot_scene: PackedScene
 
 var offset: Vector2
 
@@ -63,3 +64,14 @@ func update_sprite():
 func delete_if_too_far():
 	if global_position.distance_to(player_reference.global_position) > REMOVE_DISTANCE:
 		queue_free()
+
+# Remove health from the enemy (CHANGE AFTER HEALTH IS IMPLEMENTED)
+func take_damage(damage):
+	
+	# Spawn the xp point
+	var new_xp = loot_scene.instantiate()
+	new_xp.global_position = global_position
+	get_tree().current_scene.call_deferred("add_child", new_xp) # Adds the xp point after the frame has ended (prevents crashes)
+	
+	# Die
+	queue_free()
