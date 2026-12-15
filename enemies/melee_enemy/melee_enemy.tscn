@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c0st58qq0yd2d"]
+
+[ext_resource type="PackedScene" uid="uid://rou1io4c6lci" path="res://enemies/enemy.tscn" id="1_7l4ww"]
+[ext_resource type="Texture2D" uid="uid://b64fuedn5ek6e" path="res://enemies/melee_enemy/creature-sheet.png" id="2_tlbtm"]
+[ext_resource type="Script" uid="uid://diotfobhi4ww2" path="res://enemies/melee_enemy/melee_attack.gd" id="3_1lhr2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1lhr2"]
+resource_local_to_scene = true
+
+[node name="MeleeEnemy" unique_id=1263543166 instance=ExtResource("1_7l4ww")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=829374363]
+texture = ExtResource("2_tlbtm")
+
+[node name="Hitbox" parent="." index="2" unique_id=1091470414]
+visible = false
+
+[node name="MeleeAttack" type="Area2D" parent="." index="5" unique_id=1282767521]
+collision_layer = 0
+script = ExtResource("3_1lhr2")
+
+[node name="AttackRange" type="CollisionShape2D" parent="MeleeAttack" index="0" unique_id=128520451]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_1lhr2")
+
+[node name="AttackTimer" type="Timer" parent="MeleeAttack" index="1" unique_id=1272636122]
+autostart = true
+
+[connection signal="timeout" from="MeleeAttack/AttackTimer" to="MeleeAttack" method="_on_attack_timer_timeout"]
