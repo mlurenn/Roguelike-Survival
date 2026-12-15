@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bsqqd2ne5r4pj"]
 
+[ext_resource type="PackedScene" uid="uid://cs0dk3j2kecqw" path="res://ui/ui.tscn" id="1_48shk"]
 [ext_resource type="Texture2D" uid="uid://debto1qk5rjkq" path="res://sprites/tile_0104.png" id="1_85s4h"]
 [ext_resource type="PackedScene" uid="uid://do6ang2shj4x7" path="res://player/player.tscn" id="2_48shk"]
 
 [node name="MainGame" type="Node2D" unique_id=1213556771]
+
+[node name="HUD" parent="." unique_id=2044714610 node_paths=PackedStringArray("player") instance=ExtResource("1_48shk")]
+player = NodePath("../Player")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=546809823]
 z_index = -100

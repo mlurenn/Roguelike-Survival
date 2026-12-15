@@ -47,8 +47,8 @@ func  level_up():
 	experience_level += 1
 	experience_required += 50 # Makes next level harder (UPDATE THIS)
 	
-	# Emit signal so UI can update
-	leveled_up.emit()
-	
 	# Pause game
-	print("Leveled up! New level: " + str(experience_level))
+	get_tree().paused = true
+	
+	# Show UI
+	emit_signal("leveled_up")
