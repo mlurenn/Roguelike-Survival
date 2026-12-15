@@ -14,6 +14,7 @@ var offset: Vector2
 
 func _ready() -> void:
 	generate_offset()
+	$Health.died.connect(die)
 
 func _physics_process(_delta: float) -> void:
 	if player_reference:
@@ -65,13 +66,14 @@ func delete_if_too_far():
 	if global_position.distance_to(player_reference.global_position) > REMOVE_DISTANCE:
 		queue_free()
 
-# Remove health from the enemy (CHANGE AFTER HEALTH IS IMPLEMENTED)
-func take_damage(damage):
-	
-	# Spawn the xp point
+# Take damage by calling Health's take_damage() method
+func take_damage(amount):
+	$Health.take_damage(amount)
+
+# Spawn an experience point and remove enemy
+func die():
 	var new_xp = loot_scene.instantiate()
 	new_xp.global_position = global_position
 	get_tree().current_scene.call_deferred("add_child", new_xp) # Adds the xp point after the frame has ended (prevents crashes)
 	
-	# Die
 	queue_free()

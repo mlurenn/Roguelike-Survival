@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1gl4rd0i8ijq" path="res://enemies/enemy.gd" id="1_7frlh"]
 [ext_resource type="Texture2D" uid="uid://cyty81dnsnbtb" path="res://enemies/creature-sheet-enemy.png" id="2_7frlh"]
 [ext_resource type="PackedScene" uid="uid://0tq1gdelkg4g" path="res://player/experience_point/experience_point.tscn" id="2_orwns"]
+[ext_resource type="Script" uid="uid://dnvcq0yhk01ud" path="res://player/health.gd" id="4_a6vjd"]
 
 [sub_resource type="Animation" id="Animation_md0e3"]
 length = 0.001
@@ -62,9 +63,13 @@ hframes = 4
 root_node = NodePath("../Sprite2D")
 libraries/ = SubResource("AnimationLibrary_5uy6h")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1091470414]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1091470414]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_g2els")
 
 [node name="HitPoint" type="Marker2D" parent="." unique_id=1973327013]
 position = Vector2(0, -7)
+
+[node name="Health" type="Node" parent="." unique_id=1110319072]
+script = ExtResource("4_a6vjd")
+max_health = 15.0

@@ -1,0 +1,25 @@
+class_name Health
+extends Node
+
+signal health_changed(current, maximum)
+signal died
+
+@export var max_health = 100.0
+
+var current_health: float
+var is_alive = true
+
+func _ready() -> void:
+	current_health = max_health
+
+func take_damage(amount: float) -> void:
+	if not is_alive:
+		return
+	
+	current_health -= amount
+	current_health = maxf(0, current_health) # Sets current_health to 0 if it reaches negative numbers
+	health_changed.emit(current_health, max_health)
+	
+	if current_health <= 0:
+		is_alive = false
+		died.emit()

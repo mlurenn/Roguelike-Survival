@@ -6,7 +6,6 @@ signal experience_gained(current, required)
 signal leveled_up
 
 @export var speed = 300.0
-@export var health = 100.0
 @export var base_xp_required = 100
 @export var required_xp_factor = 1.2
 
