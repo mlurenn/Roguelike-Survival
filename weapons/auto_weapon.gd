@@ -18,7 +18,7 @@ func get_enemies_in_range() -> Array[Node2D]:
 	return range_finder.get_overlapping_bodies()
 
 # Find the closest enemy in a list of enemies
-func find_closest_enemy(enemies: Array[Enemy]) -> Enemy:
+func find_closest_enemy(enemies: Array[Node2D]) -> Node2D:
 	var target_enemy = null
 	var shortest_distance = INF # Start with 'infinite' distance
 	
