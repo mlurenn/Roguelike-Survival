@@ -12,10 +12,10 @@ signal leveled_up
 var experience = 0
 var experience_level = 1
 var experience_required
-var times_leveled = 0
 
 func _ready() -> void:
 	experience_required = get_required_xp(experience_level)
+	$Health.died.connect(die)
 
 func _physics_process(_delta: float) -> void:
 	# Get input direction
@@ -38,13 +38,17 @@ func _physics_process(_delta: float) -> void:
 	
 	# Handles the character
 	move_and_slide()
+	
+	# Test dmg to player
+	# TODO: Remove this test
+	if Input.is_action_just_pressed("ui_accept"):
+		take_damage(20)
 
 func gain_xp(amount):
 	experience += amount
 	
 	while experience >= experience_required:
 		experience -= experience_required
-		times_leveled += 1
 		level_up()
 	
 	experience_gained.emit(experience, experience_required)
@@ -62,3 +66,12 @@ func  level_up():
 
 func get_required_xp(level: int) -> int:
 	return int(base_xp_required * pow(required_xp_factor, level - 1))
+
+# Take damage by calling Health's take_damage() method
+func take_damage(amount):
+	print(str(amount) + " damage taken")
+	$Health.take_damage(amount)
+
+# Pause the game and show game over screen
+func die():
+	print("YOU DIED")
