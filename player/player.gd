@@ -4,6 +4,7 @@ extends CharacterBody2D
 # Signals let the UI know things change
 signal experience_gained(current, required)
 signal leveled_up
+signal died
 
 @export var speed = 300.0
 @export var base_xp_required = 100
@@ -44,7 +45,7 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		take_damage(20)
 
-func gain_xp(amount):
+func gain_xp(amount) -> void:
 	experience += amount
 	
 	while experience >= experience_required:
@@ -53,12 +54,11 @@ func gain_xp(amount):
 	
 	experience_gained.emit(experience, experience_required)
 
-func  level_up():
+func  level_up() -> void:
 	experience_level += 1
 	experience_required = get_required_xp(experience_level)
 	
-	# Pause game
-	get_tree().paused = true
+	pause_game()
 	
 	# Show UI
 	# TODO: Flera level ups på en gång ger bara ett val. Räkna väntande val och pausa tills alla är gjorda.
@@ -68,10 +68,15 @@ func get_required_xp(level: int) -> int:
 	return int(base_xp_required * pow(required_xp_factor, level - 1))
 
 # Take damage by calling Health's take_damage() method
-func take_damage(amount):
+func take_damage(amount) -> void:
 	print(str(amount) + " damage taken")
 	$Health.take_damage(amount)
 
 # Pause the game and show game over screen
-func die():
-	print("YOU DIED")
+func die()-> void:
+	pause_game()
+	died.emit()
+
+# Pause game
+func pause_game() -> void:
+	get_tree().paused = true
