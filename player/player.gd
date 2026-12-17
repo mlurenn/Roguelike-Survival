@@ -39,11 +39,6 @@ func _physics_process(_delta: float) -> void:
 	
 	# Handles the character
 	move_and_slide()
-	
-	# Test dmg to player
-	# TODO: Remove this test
-	if Input.is_action_just_pressed("ui_accept"):
-		take_damage(20)
 
 func gain_xp(amount) -> void:
 	experience += amount

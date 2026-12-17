@@ -23,11 +23,11 @@ func _on_experience_gained(current, max_xp) -> void:
 	$XpBar/Label.text = "XP: %d/%d" % [current, max_xp]
 
 # Show level up window
-func _on_level_up():
+func _on_level_up() -> void:
 	$LevelUpPanel.visible = true
 
 # Hide level up window and unpause game
-func _resume_game():
+func _resume_game() -> void:
 	$LevelUpPanel.visible = false
 	get_tree().paused = false
 
