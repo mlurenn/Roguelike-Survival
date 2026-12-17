@@ -8,7 +8,6 @@
 [node name="ExperiencePoint" type="Area2D" unique_id=839025078]
 collision_layer = 4
 script = ExtResource("1_va74o")
-xp_amount = 300
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700407096]
 scale = Vector2(0.1, 0.1)

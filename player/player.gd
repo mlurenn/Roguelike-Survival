@@ -14,6 +14,7 @@ var experience = 0
 var experience_level = 1
 var experience_required
 var pending_upgrades = 0
+var flash_tween: Tween
 
 func _ready() -> void:
 	experience_required = get_required_xp(experience_level)
@@ -72,8 +73,17 @@ func show_level_up_screen() -> void:
 
 # Take damage by calling Health's take_damage() method
 func take_damage(amount) -> void:
-	print(str(amount) + " damage taken")
 	$Health.take_damage(amount)
+	$Camera2D.shake()
+	flash_red()
+
+# Makes the player's sprite flash red
+func flash_red() -> void:
+	if flash_tween:
+		flash_tween.kill()
+	flash_tween = create_tween()
+	$Sprite2D.modulate = Color(1, 0.3, 0.3)
+	flash_tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.2)
 
 # Pause the game and show game over screen
 func die()-> void:
