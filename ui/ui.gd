@@ -26,9 +26,11 @@ func _on_experience_gained(current, max_xp) -> void:
 func _on_level_up() -> void:
 	$LevelUpPanel.visible = true
 
-# Hide level up window and unpause game
+# Hide level up window
 func _resume_game() -> void:
 	$LevelUpPanel.visible = false
+	if $GameOverPanel.visible:
+		return
 	get_tree().paused = false
 
 func _on_powerup_btn_1_pressed() -> void:

@@ -56,7 +56,6 @@ func  level_up() -> void:
 	pause_game()
 	
 	# Show UI
-	# TODO: Flera level ups på en gång ger bara ett val. Räkna väntande val och pausa tills alla är gjorda.
 	leveled_up.emit()
 
 func get_required_xp(level: int) -> int:
