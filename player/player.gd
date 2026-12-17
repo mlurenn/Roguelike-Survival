@@ -54,9 +54,7 @@ func  level_up() -> void:
 	experience_required = get_required_xp(experience_level)
 	
 	pause_game()
-	
-	# Show UI
-	leveled_up.emit()
+	leveled_up.emit() # Show level up UI
 
 func get_required_xp(level: int) -> int:
 	return int(base_xp_required * pow(required_xp_factor, level - 1))

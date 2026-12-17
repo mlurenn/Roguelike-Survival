@@ -27,6 +27,15 @@ text = "XP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=876762877]
+offset_right = 200.0
+offset_bottom = 27.0
+
+[node name="Label" type="Label" parent="HealthBar" unique_id=1196549103]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="LevelUpPanel" type="Panel" parent="." unique_id=1772741294]
 visible = false
 custom_minimum_size = Vector2(500, 300)
