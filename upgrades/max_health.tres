@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://pdh0bomxdg8s"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_3u2nl"]
+
+[resource]
+script = ExtResource("1_3u2nl")
+display_name = "Bigger Heart"
+description = "+ Max Health"
+stat = 1
+amount = 15.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

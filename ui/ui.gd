@@ -1,13 +1,16 @@
 extends CanvasLayer
 
 @export var player: CharacterBody2D
+@export var available_upgrades: Array[Upgrade]
 
 @onready var xp_bar = $XpBar
 @onready var health_bar = $HealthBar
+@onready var powerups_container = $LevelUpPanel/LevelUpContainer/PowerupsContainer
 
+var upgrade_buttons: Array[Button]
+var offered_upgrades: Array[Upgrade]
 
 func _ready() -> void:
-	
 	if player:
 		xp_bar.value = 0
 		xp_bar.max_value = player.base_xp_required
@@ -22,6 +25,13 @@ func _ready() -> void:
 		health_bar.max_value = health.max_health
 		health_bar.value = health.max_health
 		health.health_changed.connect(_on_health_changed)
+	
+	for child in powerups_container.get_children():
+		upgrade_buttons.append(child)
+	
+	# Binds each upgrade button to _on_upgrade_chosen
+	for i in upgrade_buttons.size():
+		upgrade_buttons[i].pressed.connect(_on_upgrade_chosen.bind(i))
 
 # Changes values for the XP bar
 func _on_experience_gained(current, max_xp) -> void:
@@ -30,8 +40,17 @@ func _on_experience_gained(current, max_xp) -> void:
 	$XpBar/Label.text = "XP: %d/%d" % [current, max_xp]
 
 # Show level up window
+# TODO: If player levels up more than one level at the same time, show more than one level up screen
 func _on_level_up() -> void:
+	offered_upgrades.clear()
 	$LevelUpPanel.visible = true
+	for i in upgrade_buttons.size():
+		offer_random_upgrade()
+		if i < offered_upgrades.size():
+			upgrade_buttons[i].text = offered_upgrades[i].display_name + "\n" + offered_upgrades[i].description
+			upgrade_buttons[i].visible = true
+		else:
+			upgrade_buttons[i].visible = false
 
 # Hide level up window and unpause game
 func _resume_game() -> void:
@@ -39,15 +58,6 @@ func _resume_game() -> void:
 	if $GameOverPanel.visible:
 		return
 	get_tree().paused = false
-
-func _on_powerup_btn_1_pressed() -> void:
-	_resume_game()
-
-func _on_powerup_btn_2_pressed() -> void:
-	_resume_game()
-
-func _on_powerup_btn_3_pressed() -> void:
-	_resume_game()
 
 # Shows 'GAME OVER panel'
 func _on_death() -> void:
@@ -61,3 +71,17 @@ func _on_restart_btn_pressed() -> void:
 func _on_health_changed(current, maximum) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
+
+# Picks and offers a random upgrade from the available 
+# upgrades, does not pick an already offered upgrade
+func offer_random_upgrade() -> void:
+	var choices = available_upgrades.filter(func(u): return u not in offered_upgrades)
+	if choices.is_empty():
+		return
+	var upgrade = choices.pick_random()
+	offered_upgrades.append(upgrade)
+
+# Applies an offered upgrade to the player 
+func _on_upgrade_chosen(index: int) -> void:
+	player.apply_upgrade(offered_upgrades[index])
+	_resume_game()

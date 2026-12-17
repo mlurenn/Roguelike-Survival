@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bclc6el8wo3ff"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_fnkk0"]
+
+[resource]
+script = ExtResource("1_fnkk0")
+display_name = "Cooler Skin"
+description = "+ Weapon Damage"
+stat = 2
+amount = 20.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

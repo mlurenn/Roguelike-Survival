@@ -23,3 +23,9 @@ func take_damage(amount: float) -> void:
 	if current_health <= 0:
 		is_alive = false
 		died.emit()
+
+func increase_max_health(new_max: float) -> void:
+	var difference = new_max - max_health
+	max_health = new_max
+	current_health += difference
+	health_changed.emit(current_health, max_health)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://caafpse4rdxf1"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_a7gp7"]
+
+[resource]
+script = ExtResource("1_a7gp7")
+display_name = "New Shoes"
+description = "+ Movement Speed"
+amount = 10.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://cs0dk3j2kecqw"]
 
 [ext_resource type="Script" uid="uid://civkonhmtcq0h" path="res://ui/ui.gd" id="1_nb4k0"]
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="2_vkava"]
+[ext_resource type="Resource" uid="uid://pdh0bomxdg8s" path="res://upgrades/max_health.tres" id="3_tf0e0"]
+[ext_resource type="Resource" uid="uid://caafpse4rdxf1" path="res://upgrades/movement_speed.tres" id="4_obcwv"]
+[ext_resource type="Resource" uid="uid://bclc6el8wo3ff" path="res://upgrades/weapon_damage.tres" id="5_tf0e0"]
 
 [node name="UI" type="CanvasLayer" unique_id=2044714610]
 process_mode = 2
 script = ExtResource("1_nb4k0")
+available_upgrades = Array[ExtResource("2_vkava")]([ExtResource("3_tf0e0"), ExtResource("4_obcwv"), ExtResource("5_tf0e0")])
 
 [node name="XpBar" type="ProgressBar" parent="." unique_id=1143257228]
 anchors_preset = 12
@@ -69,17 +74,17 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PowerupBtn1" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1877254107]
+[node name="Btn1" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1877254107]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PowerupBtn2" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=853606477]
+[node name="Btn2" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=853606477]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PowerupBtn3" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1488647976]
+[node name="Btn3" type="Button" parent="LevelUpPanel/LevelUpContainer/PowerupsContainer" unique_id=1488647976]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -129,7 +134,4 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Restart"
 
-[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn1" to="." method="_on_powerup_btn_1_pressed"]
-[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn2" to="." method="_on_powerup_btn_2_pressed"]
-[connection signal="pressed" from="LevelUpPanel/LevelUpContainer/PowerupsContainer/PowerupBtn3" to="." method="_on_powerup_btn_3_pressed"]
 [connection signal="pressed" from="GameOverPanel/RestartBtn" to="." method="_on_restart_btn_pressed"]

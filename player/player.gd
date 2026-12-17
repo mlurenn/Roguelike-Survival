@@ -72,3 +72,16 @@ func die()-> void:
 # Pause game
 func pause_game() -> void:
 	get_tree().paused = true
+
+# Apply stat upgrade to player
+func apply_upgrade(upgrade: Upgrade) -> void:
+	
+	var amount = 1 + upgrade.amount / 100 # Turns amount into percentage upgrade
+										  # upgrade.amount = 15  ==>  amount = 1.15
+	match upgrade.stat:
+		Upgrade.Stat.MOV_SPEED:
+			speed *= amount
+		Upgrade.Stat.MAX_HEALTH:
+			$Health.increase_max_health(roundf($Health.max_health * amount))
+		Upgrade.Stat.WPN_DAMAGE:
+			$AutoWeapon.projectile_damage = roundf($AutoWeapon.projectile_damage * amount)
