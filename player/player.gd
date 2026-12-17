@@ -13,6 +13,7 @@ signal died
 var experience = 0
 var experience_level = 1
 var experience_required
+var pending_upgrades = 0
 
 func _ready() -> void:
 	experience_required = get_required_xp(experience_level)
@@ -40,6 +41,8 @@ func _physics_process(_delta: float) -> void:
 	# Handles the character
 	move_and_slide()
 
+# Adds XP and levels up as many times needed.
+# Shows the level up screen once and then again if needed.
 func gain_xp(amount) -> void:
 	experience += amount
 	
@@ -48,16 +51,24 @@ func gain_xp(amount) -> void:
 		level_up()
 	
 	experience_gained.emit(experience, experience_required)
+	
+	if pending_upgrades > 0:
+		show_level_up_screen()
 
+# Updates player level and required XP for the next level
 func  level_up() -> void:
 	experience_level += 1
 	experience_required = get_required_xp(experience_level)
-	
-	pause_game()
-	leveled_up.emit() # Show level up UI
+	pending_upgrades += 1
 
+# Returns requirdes xp for the current level
 func get_required_xp(level: int) -> int:
 	return int(base_xp_required * pow(required_xp_factor, level - 1))
+
+# Pauses the game and triggers level up UI
+func show_level_up_screen() -> void:
+	pause_game()
+	leveled_up.emit()
 
 # Take damage by calling Health's take_damage() method
 func take_damage(amount) -> void:
@@ -73,7 +84,7 @@ func die()-> void:
 func pause_game() -> void:
 	get_tree().paused = true
 
-# Apply stat upgrade to player
+# Applies stat upgrade to player
 func apply_upgrade(upgrade: Upgrade) -> void:
 	
 	var amount = 1 + upgrade.amount / 100 # Turns amount into percentage upgrade

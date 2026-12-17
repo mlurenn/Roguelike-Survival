@@ -40,7 +40,6 @@ func _on_experience_gained(current, max_xp) -> void:
 	$XpBar/Label.text = "XP: %d/%d" % [current, max_xp]
 
 # Show level up window
-# TODO: If player levels up more than one level at the same time, show more than one level up screen
 func _on_level_up() -> void:
 	offered_upgrades.clear()
 	$LevelUpPanel.visible = true
@@ -68,6 +67,7 @@ func _on_restart_btn_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
+# Updates values for the health bar
 func _on_health_changed(current, maximum) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
@@ -84,4 +84,9 @@ func offer_random_upgrade() -> void:
 # Applies an offered upgrade to the player 
 func _on_upgrade_chosen(index: int) -> void:
 	player.apply_upgrade(offered_upgrades[index])
-	_resume_game()
+	player.pending_upgrades -= 1
+	
+	if player.pending_upgrades > 0:
+		_on_level_up()
+	else:
+		_resume_game()
