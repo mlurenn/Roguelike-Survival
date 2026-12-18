@@ -1,7 +1,7 @@
 class_name Upgrade
 extends Resource
 
-enum Stat { MOV_SPEED, MAX_HEALTH, RESTORE_HEALTH, WPN_DAMAGE, PICKUP_RANGE, PROJECTILE_SPEED }
+enum Stat { MOV_SPEED, MAX_HEALTH, RESTORE_HEALTH, WPN_DAMAGE, PICKUP_RANGE, PROJECTILE_SPEED, XP_GAIN }
 
 @export var display_name: String
 @export var description: String

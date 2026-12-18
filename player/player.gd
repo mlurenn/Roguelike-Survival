@@ -13,6 +13,7 @@ signal died
 var experience = 0
 var experience_level = 1
 var experience_required
+var xp_multiplier = 1
 var pending_upgrades = 0
 var flash_tween: Tween
 
@@ -45,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 # Adds XP and levels up as many times needed.
 # Shows the level up screen once and then again if needed.
 func gain_xp(amount) -> void:
-	experience += amount
+	experience += amount * xp_multiplier
 	
 	while experience >= experience_required:
 		experience -= experience_required
@@ -112,6 +113,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$Health.restore_health($Health.max_health * upgrade.amount / 100)
 		Upgrade.Stat.PICKUP_RANGE:
 			$AutoWeapon.projectile_speed *= amount
+		Upgrade.Stat.XP_GAIN:
+			xp_multiplier *= amount
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:

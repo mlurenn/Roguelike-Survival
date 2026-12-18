@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dc5f1hna1ppok"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_8mltq"]
+
+[resource]
+script = ExtResource("1_8mltq")
+display_name = "Shinier Gems"
+description = "+  XP Gain"
+stat = 6
+amount = 12.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"
