@@ -7,11 +7,15 @@
 [ext_resource type="Resource" uid="uid://bclc6el8wo3ff" path="res://upgrades/weapon_damage.tres" id="5_tf0e0"]
 [ext_resource type="Resource" uid="uid://cdjqxxfknqqcx" path="res://upgrades/pickup_range.tres" id="6_obcwv"]
 [ext_resource type="Resource" uid="uid://df7pqxtlltic4" path="res://upgrades/restore_health_1.tres" id="7_bo1jx"]
+[ext_resource type="Resource" uid="uid://dlawtvofn07et" path="res://upgrades/restore_health_2.tres" id="8_ay4pc"]
+[ext_resource type="Resource" uid="uid://l7aoofloatnd" path="res://upgrades/restore_health_3.tres" id="9_bi8hs"]
+[ext_resource type="Resource" uid="uid://dvrlayav0a758" path="res://upgrades/restore_health_4.tres" id="10_hrmpd"]
+[ext_resource type="Resource" uid="uid://b6360hm83mgy3" path="res://upgrades/projectile_speed.tres" id="11_bi8hs"]
 
 [node name="UI" type="CanvasLayer" unique_id=2044714610]
 process_mode = 2
 script = ExtResource("1_nb4k0")
-available_upgrades = Array[ExtResource("2_vkava")]([ExtResource("3_tf0e0"), ExtResource("4_obcwv"), ExtResource("5_tf0e0"), ExtResource("6_obcwv"), ExtResource("7_bo1jx")])
+available_upgrades = Array[ExtResource("2_vkava")]([ExtResource("3_tf0e0"), ExtResource("4_obcwv"), ExtResource("5_tf0e0"), ExtResource("6_obcwv"), ExtResource("7_bo1jx"), ExtResource("8_ay4pc"), ExtResource("9_bi8hs"), ExtResource("10_hrmpd"), ExtResource("11_bi8hs")])
 
 [node name="XpBar" type="ProgressBar" parent="." unique_id=1143257228]
 anchors_preset = 12

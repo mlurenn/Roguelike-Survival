@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b6360hm83mgy3"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_b0f7t"]
+
+[resource]
+script = ExtResource("1_b0f7t")
+display_name = "Cooler Bullets"
+description = "+ Projectile Speed"
+stat = 5
+amount = 15.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

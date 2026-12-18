@@ -82,7 +82,7 @@ func flash_red() -> void:
 	if flash_tween:
 		flash_tween.kill()
 	flash_tween = create_tween()
-	$Sprite2D.modulate = Color(1, 0.3, 0.3)
+	$Sprite2D.modulate = Color.DARK_RED
 	flash_tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.2)
 
 # Pause the game and show game over screen
@@ -110,6 +110,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$PickupArea/CollisionShape2D.shape.radius = roundf($PickupArea/CollisionShape2D.shape.radius * amount)
 		Upgrade.Stat.RESTORE_HEALTH:
 			$Health.restore_health($Health.max_health * upgrade.amount / 100)
+		Upgrade.Stat.PICKUP_RANGE:
+			$AutoWeapon.projectile_speed *= amount
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:
