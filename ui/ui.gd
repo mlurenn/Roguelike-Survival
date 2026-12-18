@@ -5,6 +5,7 @@ extends CanvasLayer
 
 @onready var xp_bar = $XpBar
 @onready var health_bar = $HealthBar
+@onready var health_label = $HealthBar/Label
 @onready var powerups_container = $LevelUpPanel/LevelUpContainer/PowerupsContainer
 
 var upgrade_buttons: Array[Button]
@@ -24,6 +25,7 @@ func _ready() -> void:
 		var health: Health = player.get_node("Health")
 		health_bar.max_value = health.max_health
 		health_bar.value = health.max_health
+		update_health_bar(health.max_health, health.max_health)
 		health.health_changed.connect(_on_health_changed)
 	
 	for child in powerups_container.get_children():
@@ -71,6 +73,10 @@ func _on_restart_btn_pressed() -> void:
 func _on_health_changed(current, maximum) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
+	update_health_bar(current, maximum)
+
+func update_health_bar(current, maximum) -> void:
+	health_label.text = "HP: %d / %d" % [current, maximum]
 
 # Picks and offers a random upgrade from the available 
 # upgrades, does not pick an already offered upgrade
