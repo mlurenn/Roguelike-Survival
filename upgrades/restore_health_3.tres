@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://l7aoofloatnd"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_dlpiv"]
+
+[resource]
+script = ExtResource("1_dlpiv")
+display_name = "Double Cheeseburger"
+description = " Restore HP by 50%"
+stat = 2
+amount = 50.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

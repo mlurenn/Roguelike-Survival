@@ -108,6 +108,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$AutoWeapon.projectile_damage = roundf($AutoWeapon.projectile_damage * amount)
 		Upgrade.Stat.PICKUP_RANGE:
 			$PickupArea/CollisionShape2D.shape.radius = roundf($PickupArea/CollisionShape2D.shape.radius * amount)
+		Upgrade.Stat.RESTORE_HEALTH:
+			$Health.restore_health($Health.max_health * upgrade.amount / 100)
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:

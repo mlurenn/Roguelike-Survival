@@ -24,8 +24,17 @@ func take_damage(amount: float) -> void:
 		is_alive = false
 		died.emit()
 
+# Increases max health and adds the difference between current and max health to current health
 func increase_max_health(new_max: float) -> void:
 	var difference = new_max - max_health
 	max_health = new_max
 	current_health += difference
+	health_changed.emit(current_health, max_health)
+
+# Restore health
+func restore_health(amount: float) -> void:
+	if not is_alive:
+		return
+	
+	current_health = minf(current_health + amount, max_health)
 	health_changed.emit(current_health, max_health)

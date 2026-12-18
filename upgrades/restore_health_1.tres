@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://df7pqxtlltic4"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_brqfj"]
+
+[resource]
+script = ExtResource("1_brqfj")
+display_name = "Big Mac"
+description = " Restore HP by 50%"
+stat = 2
+amount = 100.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"
