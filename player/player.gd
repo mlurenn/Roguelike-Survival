@@ -106,3 +106,10 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$Health.increase_max_health(roundf($Health.max_health * amount))
 		Upgrade.Stat.WPN_DAMAGE:
 			$AutoWeapon.projectile_damage = roundf($AutoWeapon.projectile_damage * amount)
+		Upgrade.Stat.PICKUP_RANGE:
+			$PickupArea/CollisionShape2D.shape.radius = roundf($PickupArea/CollisionShape2D.shape.radius * amount)
+
+
+func _on_pickup_area_area_entered(area: Area2D) -> void:
+	if area.has_method("attract"):
+		area.attract(self)

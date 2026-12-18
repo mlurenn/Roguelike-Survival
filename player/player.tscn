@@ -67,6 +67,9 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_nqtp8"]
 radius = 6.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_boad6"]
+resource_local_to_scene = true
+
 [node name="Player" type="CharacterBody2D" unique_id=1198592811]
 script = ExtResource("1_qjkh3")
 speed = 350.0
@@ -79,7 +82,7 @@ hframes = 4
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1642858485]
 libraries/ = SubResource("AnimationLibrary_qlg0r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896428052]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=896428052]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_nqtp8")
 
@@ -90,8 +93,19 @@ script = ExtResource("3_boad6")
 enemy_scene = ExtResource("4_g6k8r")
 
 [node name="AutoWeapon" parent="." unique_id=142867808 instance=ExtResource("5_hg6s5")]
+position = Vector2(0, -4)
 projectile_speed = 500.0
 
 [node name="Health" type="Node" parent="." unique_id=624646730]
 script = ExtResource("5_qjkh3")
 metadata/_custom_type_script = "uid://dnvcq0yhk01ud"
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=952714635]
+position = Vector2(0, -4)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1718491479]
+shape = SubResource("CircleShape2D_boad6")
+
+[connection signal="area_entered" from="PickupArea" to="." method="_on_pickup_area_area_entered"]

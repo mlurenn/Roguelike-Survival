@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cdjqxxfknqqcx"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_0vy4l"]
+
+[resource]
+script = ExtResource("1_0vy4l")
+display_name = "Longer Fingers"
+description = "+ Pickup Range"
+stat = 3
+amount = 30.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"
