@@ -96,8 +96,7 @@ func pause_game() -> void:
 	get_tree().paused = true
 
 # Applies stat upgrade to player
-func apply_upgrade(upgrade: Upgrade) -> void:
-	
+func apply_upgrade(upgrade: Upgrade) -> void:	
 	var amount = 1 + upgrade.amount / 100 # Turns amount into percentage upgrade
 										  # upgrade.amount = 15  ==>  amount = 1.15
 	match upgrade.stat:
@@ -111,10 +110,12 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$PickupArea/CollisionShape2D.shape.radius = roundf($PickupArea/CollisionShape2D.shape.radius * amount)
 		Upgrade.Stat.RESTORE_HEALTH:
 			$Health.restore_health($Health.max_health * upgrade.amount / 100)
-		Upgrade.Stat.PICKUP_RANGE:
+		Upgrade.Stat.PROJECTILE_SPEED:
 			$AutoWeapon.projectile_speed *= amount
 		Upgrade.Stat.XP_GAIN:
 			xp_multiplier *= amount
+		Upgrade.Stat.PROJECTILE_AMOUNT:
+			$AutoWeapon.projectiles += int(upgrade.amount)
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:

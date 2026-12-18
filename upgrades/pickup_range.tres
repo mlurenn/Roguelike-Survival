@@ -7,5 +7,5 @@ script = ExtResource("1_0vy4l")
 display_name = "Longer Fingers"
 description = "+ Pickup Range"
 stat = 3
-amount = 30.0
+amount = 50.0
 metadata/_custom_type_script = "uid://cor4x7n6xowsk"

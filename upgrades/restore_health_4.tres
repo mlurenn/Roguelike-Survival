@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_4nsyf")
-display_name = "Double Cheeseburger"
-description = " Restore HP by 50%"
+display_name = "Big Mac"
+description = " Restore HP by 100%"
 stat = 2
-amount = 50.0
+amount = 100.0
 metadata/_custom_type_script = "uid://cor4x7n6xowsk"

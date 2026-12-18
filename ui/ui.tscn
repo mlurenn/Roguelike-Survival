@@ -12,11 +12,12 @@
 [ext_resource type="Resource" uid="uid://dvrlayav0a758" path="res://upgrades/restore_health_4.tres" id="10_hrmpd"]
 [ext_resource type="Resource" uid="uid://b6360hm83mgy3" path="res://upgrades/projectile_speed.tres" id="11_bi8hs"]
 [ext_resource type="Resource" uid="uid://dc5f1hna1ppok" path="res://upgrades/xp_gain.tres" id="12_hrmpd"]
+[ext_resource type="Resource" uid="uid://cukc6di7tpxt0" path="res://upgrades/add_projectiles.tres" id="13_x7jpl"]
 
 [node name="UI" type="CanvasLayer" unique_id=2044714610]
 process_mode = 2
 script = ExtResource("1_nb4k0")
-available_upgrades = Array[ExtResource("2_vkava")]([ExtResource("3_tf0e0"), ExtResource("4_obcwv"), ExtResource("5_tf0e0"), ExtResource("6_obcwv"), ExtResource("7_bo1jx"), ExtResource("8_ay4pc"), ExtResource("9_bi8hs"), ExtResource("10_hrmpd"), ExtResource("11_bi8hs"), ExtResource("12_hrmpd")])
+available_upgrades = Array[ExtResource("2_vkava")]([ExtResource("3_tf0e0"), ExtResource("4_obcwv"), ExtResource("5_tf0e0"), ExtResource("6_obcwv"), ExtResource("7_bo1jx"), ExtResource("8_ay4pc"), ExtResource("9_bi8hs"), ExtResource("10_hrmpd"), ExtResource("11_bi8hs"), ExtResource("12_hrmpd"), ExtResource("13_x7jpl")])
 
 [node name="XpBar" type="ProgressBar" parent="." unique_id=1143257228]
 anchors_preset = 12
