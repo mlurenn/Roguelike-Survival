@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bfej5mf76b0pt"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_t8a6x"]
+
+[resource]
+script = ExtResource("1_t8a6x")
+display_name = "Stronger Bullets"
+description = "+ Projectile Piercing"
+stat = 7
+amount = 1.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

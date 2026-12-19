@@ -6,6 +6,6 @@
 script = ExtResource("1_8mltq")
 display_name = "Shinier Gems"
 description = "+  XP Gain"
-stat = 7
+stat = 4
 amount = 20.0
 metadata/_custom_type_script = "uid://cor4x7n6xowsk"

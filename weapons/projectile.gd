@@ -7,6 +7,7 @@ const MAX_RANGE = 1000
 
 var direction = Vector2.RIGHT
 var range_traveled = 0.0
+var piercing: int = 1
 
 func _physics_process(delta: float) -> void:
 	# Move in the set direction
@@ -28,7 +29,9 @@ func _on_body_entered(body: Node2D) -> void:
 	# Calls func take_damage() for the hit enemy and deals 'damage' amount of damage
 	if body.has_method("take_damage"):
 		body.take_damage(damage)
+		piercing -= 1
 	else:
 		body.queue_free()
 	
-	queue_free() # Remove projectile
+	if piercing <= 0:
+		queue_free()

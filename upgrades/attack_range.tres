@@ -6,6 +6,6 @@
 script = ExtResource("1_qjd4v")
 display_name = "New Glasses"
 description = "+ Attack Range"
-stat = 9
+stat = 10
 amount = 25.0
 metadata/_custom_type_script = "uid://cor4x7n6xowsk"

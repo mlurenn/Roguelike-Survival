@@ -9,6 +9,7 @@ extends Node2D
 @onready var range_finder: Area2D = $RangeFinder
 
 var projectiles: int = 1
+var piercing: int = 1
 
 func _on_timer_timeout() -> void:
 	var enemies_in_range = get_enemies_in_range()
@@ -49,9 +50,10 @@ func shoot(target: Enemy) -> void:
 		
 		new_projectile.direction = direction
 		
-		# Set the projectiles speed and damage
+		# Set the projectiles speed, damage and piercing
 		new_projectile.speed = projectile_speed
 		new_projectile.damage = projectile_damage
+		new_projectile.piercing = piercing
 		
 		# Rotate projectile visually to face target
 		new_projectile.rotation = direction.angle()

@@ -120,6 +120,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			$AutoWeapon/Timer.wait_time -= upgrade.amount
 		Upgrade.Stat.ATTACK_RANGE:
 			$AutoWeapon.increase_range(amount)
+		Upgrade.Stat.PROJECTILE_PIERCING:
+			$AutoWeapon.piercing += int(upgrade.amount)
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:
