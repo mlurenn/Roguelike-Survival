@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://buw0snuqn5a5l"]
+
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_qjd4v"]
+
+[resource]
+script = ExtResource("1_qjd4v")
+display_name = "New Glasses"
+description = "+ Attack Range"
+stat = 9
+amount = 25.0
+metadata/_custom_type_script = "uid://cor4x7n6xowsk"

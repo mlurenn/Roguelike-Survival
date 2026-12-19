@@ -58,3 +58,7 @@ func shoot(target: Enemy) -> void:
 		
 		# Add projectile to the MAIN world, not the weapon
 		get_tree().current_scene.add_child(new_projectile)
+
+func increase_range(factor: float) -> void:
+	var shape = $RangeFinder/CollisionShape2D.shape
+	shape.radius = roundf(shape.radius * factor)

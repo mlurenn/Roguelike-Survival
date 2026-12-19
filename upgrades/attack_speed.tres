@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://buw0snuqn5a5l"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://ksetvv3nswd1"]
 
-[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_ohvin"]
+[ext_resource type="Script" uid="uid://cor4x7n6xowsk" path="res://upgrades/upgrade.gd" id="1_qjd4v"]
 
 [resource]
-script = ExtResource("1_ohvin")
+script = ExtResource("1_qjd4v")
 display_name = "Trigger Finger"
 description = "+ Attack Speed"
 stat = 8
