@@ -104,7 +104,7 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			speed *= amount
 		Upgrade.Stat.MAX_HEALTH:
 			$Health.increase_max_health(roundf($Health.max_health * amount))
-		Upgrade.Stat.WPN_DAMAGE:
+		Upgrade.Stat.WEAPON_DAMAGE:
 			$AutoWeapon.projectile_damage = roundf($AutoWeapon.projectile_damage * amount)
 		Upgrade.Stat.PICKUP_RANGE:
 			$PickupArea/CollisionShape2D.shape.radius = roundf($PickupArea/CollisionShape2D.shape.radius * amount)
@@ -116,6 +116,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			xp_multiplier *= amount
 		Upgrade.Stat.PROJECTILE_AMOUNT:
 			$AutoWeapon.projectiles += int(upgrade.amount)
+		Upgrade.Stat.ATTACK_SPEED:
+			$AutoWeapon/Timer.wait_time -= upgrade.amount
 
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:
