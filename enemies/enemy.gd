@@ -55,6 +55,7 @@ func delete_if_too_far() -> void:
 # Take damage by calling Health's take_damage() method
 func take_damage(amount: float) -> void:
 	$Health.take_damage(amount)
+	
 
 # Spawn an experience point and remove enemy
 func die() -> void:

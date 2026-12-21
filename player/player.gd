@@ -43,9 +43,9 @@ func _physics_process(_delta: float) -> void:
 	
 	# Handle sprite flipping
 	if velocity.x > 0:
-		$AnimatedSprite2D.flip_h = false
+		_animated_sprite.flip_h = false
 	elif velocity.x < 0:
-		$AnimatedSprite2D.flip_h = true
+		_animated_sprite.flip_h = true
 	
 	# Handles the character
 	move_and_slide()
@@ -136,4 +136,3 @@ func _on_weapon_fired() -> void:
 		return
 	is_busy = true
 	_animated_sprite.play("shoot")
-	
