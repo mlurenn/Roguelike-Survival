@@ -1,18 +1,7 @@
 [gd_scene format=3 uid="uid://bn7o3iddc2b7b"]
 
 [ext_resource type="Script" uid="uid://cxiiu4epm4y0p" path="res://weapons/projectile.gd" id="1_c8fcr"]
-
-[sub_resource type="Gradient" id="Gradient_6aapk"]
-interpolation_mode = 1
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ooqr4"]
-gradient = SubResource("Gradient_6aapk")
-width = 8
-height = 8
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
+[ext_resource type="Texture2D" uid="uid://bw02b5wq2myrt" path="res://sprites/Arrow01(32x32).png" id="2_sv2v0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6vnl0"]
 radius = 4.0
@@ -24,7 +13,7 @@ script = ExtResource("1_c8fcr")
 speed = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1935744021]
-texture = SubResource("GradientTexture2D_ooqr4")
+texture = ExtResource("2_sv2v0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=903934704]
 shape = SubResource("CircleShape2D_6vnl0")

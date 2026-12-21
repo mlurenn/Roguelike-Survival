@@ -1,5 +1,6 @@
 extends Node2D
 
+signal fired
 
 @export var projectile_scene: PackedScene
 @export var projectile_speed = 600.0
@@ -60,6 +61,8 @@ func shoot(target: Enemy) -> void:
 		
 		# Add projectile to the MAIN world, not the weapon
 		get_tree().current_scene.add_child(new_projectile)
+		
+		fired.emit()
 
 func increase_range(factor: float) -> void:
 	var shape = $RangeFinder/CollisionShape2D.shape

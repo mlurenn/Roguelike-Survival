@@ -10,16 +10,22 @@ signal died
 @export var base_xp_required = 100
 @export var required_xp_factor = 1.2
 
+@onready var _animated_sprite = $AnimatedSprite2D
+
 var experience = 0
 var experience_level = 1
 var experience_required
 var xp_multiplier = 1
 var pending_upgrades = 0
 var flash_tween: Tween
+var is_busy = false
 
 func _ready() -> void:
-	experience_required = get_required_xp(experience_level)
 	$Health.died.connect(die)
+	$AutoWeapon.fired.connect(_on_weapon_fired)
+	
+	experience_required = get_required_xp(experience_level)
+	_animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(_delta: float) -> void:
 	# Get input direction
@@ -29,16 +35,17 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	
 	# Handle animation player
-	if velocity.x != 0 or velocity.y != 0:
-		$AnimationPlayer.play("run")
-	else:
-		$AnimationPlayer.play("idle")
+	if not is_busy:
+		if velocity.x != 0 or velocity.y != 0:
+			_animated_sprite.play("run")
+		else:
+			_animated_sprite.play("idle")
 	
 	# Handle sprite flipping
 	if velocity.x > 0:
-		$Sprite2D.flip_h = false
+		$AnimatedSprite2D.flip_h = false
 	elif velocity.x < 0:
-		$Sprite2D.flip_h = true
+		$AnimatedSprite2D.flip_h = true
 	
 	# Handles the character
 	move_and_slide()
@@ -76,15 +83,8 @@ func show_level_up_screen() -> void:
 func take_damage(amount) -> void:
 	$Health.take_damage(amount)
 	$Camera2D.shake()
-	flash_red()
-
-# Makes the player's sprite flash red
-func flash_red() -> void:
-	if flash_tween:
-		flash_tween.kill()
-	flash_tween = create_tween()
-	$Sprite2D.modulate = Color.DARK_RED
-	flash_tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.2)
+	is_busy = true
+	_animated_sprite.play("hurt")
 
 # Pause the game and show game over screen
 func die()-> void:
@@ -123,7 +123,17 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 		Upgrade.Stat.PROJECTILE_PIERCING:
 			$AutoWeapon.piercing += int(upgrade.amount)
 
-
 func _on_pickup_area_area_entered(area: Area2D) -> void:
 	if area.has_method("attract"):
 		area.attract(self)
+
+func _on_animation_finished() -> void:
+	if _animated_sprite.animation in ["hurt", "shoot"]:
+		is_busy = false
+
+func _on_weapon_fired() -> void:
+	if is_busy and _animated_sprite.animation == "hurt":
+		return
+	is_busy = true
+	_animated_sprite.play("shoot")
+	
