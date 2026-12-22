@@ -70,7 +70,6 @@ script = ExtResource("1_va74o")
 shape = SubResource("RectangleShape2D_w1rre")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=160386418]
-scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_opdis")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=821088489]
