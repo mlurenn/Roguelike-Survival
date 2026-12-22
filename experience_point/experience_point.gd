@@ -6,6 +6,9 @@ extends Area2D
 
 var target: Node2D = null
 
+func _ready() -> void:
+	$AnimatedSprite2D.play("default")
+
 func attract(to: Node2D) -> void:
 	target = to
 
