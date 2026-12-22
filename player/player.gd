@@ -12,7 +12,6 @@ var is_busy = false
 func _ready() -> void:
 	$Health.died.connect(die)
 	$AutoWeapon.fired.connect(_on_weapon_fired)
-	$Experience.leveled_up.connect(pause_game)
 	
 	_animated_sprite.animation_finished.connect(_on_animation_finished)
 
@@ -51,12 +50,7 @@ func take_damage(amount) -> void:
 
 # Pause the game and show game over screen
 func die()-> void:
-	pause_game()
 	died.emit()
-
-# Pause game
-func pause_game() -> void:
-	get_tree().paused = true
 
 # Applies stat upgrade to player
 func apply_upgrade(upgrade: Upgrade) -> void:	

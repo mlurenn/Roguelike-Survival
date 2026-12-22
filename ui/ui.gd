@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+signal upgrades_done
+signal restart_request
+
 @export var player: CharacterBody2D
 @export var available_upgrades: Array[Upgrade]
 
@@ -60,16 +63,15 @@ func _resume_game() -> void:
 	$LevelUpPanel.visible = false
 	if $GameOverPanel.visible:
 		return
-	get_tree().paused = false
+	upgrades_done.emit()
 
 # Shows 'GAME OVER panel'
 func _on_death() -> void:
 	$GameOverPanel.visible = true
 
-# Reloads the main scene (Restarts game)
+# Emit signal to restart game
 func _on_restart_btn_pressed() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	restart_request.emit()
 
 # Updates values for the health bar
 func _on_health_changed(current, maximum) -> void:
