@@ -10,15 +10,17 @@ extends CanvasLayer
 
 var upgrade_buttons: Array[Button]
 var offered_upgrades: Array[Upgrade]
+var experience: Experience
 
 func _ready() -> void:
 	if player:
+		experience = player.get_node("Experience")
 		xp_bar.value = 0
-		xp_bar.max_value = player.base_xp_required
+		xp_bar.max_value = experience.base_xp_required
 		_on_experience_gained(xp_bar.value, xp_bar.max_value)
 		
-		player.experience_gained.connect(_on_experience_gained)
-		player.leveled_up.connect(_on_level_up)
+		experience.experience_gained.connect(_on_experience_gained)
+		experience.leveled_up.connect(_on_level_up)
 		
 		player.died.connect(_on_death)
 		
@@ -90,9 +92,9 @@ func offer_random_upgrade() -> void:
 # Applies an offered upgrade to the player 
 func _on_upgrade_chosen(index: int) -> void:
 	player.apply_upgrade(offered_upgrades[index])
-	player.pending_upgrades -= 1
+	experience.pending_upgrades -= 1
 	
-	if player.pending_upgrades > 0:
+	if experience.pending_upgrades > 0:
 		_on_level_up()
 	else:
 		_resume_game()

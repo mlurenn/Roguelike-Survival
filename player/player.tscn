@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c0st58qq0yd2d" path="res://enemies/melee_enemy/melee_enemy.tscn" id="4_g6k8r"]
 [ext_resource type="PackedScene" uid="uid://dypny63dfln2y" path="res://weapons/auto_weapon.tscn" id="5_hg6s5"]
 [ext_resource type="Script" uid="uid://dnvcq0yhk01ud" path="res://nodes/health.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://d2q3f2qp66uea" path="res://nodes/experience.gd" id="11_2ieo8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2uvqg"]
 atlas = ExtResource("2_8t03j")
@@ -257,6 +258,10 @@ projectile_speed = 500.0
 [node name="Health" type="Node" parent="." unique_id=624646730]
 script = ExtResource("5_qjkh3")
 metadata/_custom_type_script = "uid://dnvcq0yhk01ud"
+
+[node name="Experience" type="Node" parent="." unique_id=1619112373]
+script = ExtResource("11_2ieo8")
+metadata/_custom_type_script = "uid://d2q3f2qp66uea"
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=952714635]
 position = Vector2(0, -4)

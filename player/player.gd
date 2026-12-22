@@ -1,30 +1,19 @@
 extends CharacterBody2D
 
-
-# Signals let the UI know things change
-signal experience_gained(current, required)
-signal leveled_up
 signal died
 
 @export var speed = 300.0
-@export var base_xp_required = 100
-@export var required_xp_factor = 1.2
 
 @onready var _animated_sprite = $AnimatedSprite2D
 
-var experience = 0
-var experience_level = 1
-var experience_required
-var xp_multiplier = 1
-var pending_upgrades = 0
 var flash_tween: Tween
 var is_busy = false
 
 func _ready() -> void:
 	$Health.died.connect(die)
 	$AutoWeapon.fired.connect(_on_weapon_fired)
+	$Experience.leveled_up.connect(pause_game)
 	
-	experience_required = get_required_xp(experience_level)
 	_animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(_delta: float) -> void:
@@ -50,34 +39,8 @@ func _physics_process(_delta: float) -> void:
 	# Handles the character
 	move_and_slide()
 
-# Adds XP and levels up as many times needed.
-# Shows the level up screen once and then again if needed.
 func gain_xp(amount) -> void:
-	experience += amount * xp_multiplier
-	
-	while experience >= experience_required:
-		experience -= experience_required
-		level_up()
-	
-	experience_gained.emit(experience, experience_required)
-	
-	if pending_upgrades > 0:
-		show_level_up_screen()
-
-# Updates player level and required XP for the next level
-func  level_up() -> void:
-	experience_level += 1
-	experience_required = get_required_xp(experience_level)
-	pending_upgrades += 1
-
-# Returns requirdes xp for the current level
-func get_required_xp(level: int) -> int:
-	return int(base_xp_required * pow(required_xp_factor, level - 1))
-
-# Pauses the game and triggers level up UI
-func show_level_up_screen() -> void:
-	pause_game()
-	leveled_up.emit()
+	$Experience.gain_xp(amount)
 
 # Take damage by calling Health's take_damage() method
 func take_damage(amount) -> void:
@@ -113,7 +76,7 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 		Upgrade.Stat.PROJECTILE_SPEED:
 			$AutoWeapon.projectile_speed *= amount
 		Upgrade.Stat.XP_GAIN:
-			xp_multiplier *= amount
+			$Experience.xp_multiplier *= amount
 		Upgrade.Stat.PROJECTILE_AMOUNT:
 			$AutoWeapon.projectiles += int(upgrade.amount)
 		Upgrade.Stat.ATTACK_SPEED:
