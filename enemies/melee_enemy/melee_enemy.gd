@@ -16,7 +16,7 @@ func _on_attack_timer_timeout() -> void:
 	if get_overlapping_bodies().is_empty():
 		return
 
-	attacked.emit()  # Start player's "hurt" animation 
+	attacked.emit()
 	await get_tree().create_timer(hit_delay).timeout
 
 	if not $"../Health".is_alive:
