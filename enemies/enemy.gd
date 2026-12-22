@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 const REMOVE_DISTANCE = 2000
 
-@export var speed = 300.0
+@export var speed = 75.0
 @export var stop_distance = 20.0
 @export var player_reference: CharacterBody2D
 @export var loot_scene: PackedScene

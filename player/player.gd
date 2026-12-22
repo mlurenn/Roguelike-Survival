@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 signal died
 
-@export var speed = 300.0
+@export var speed = 150.0
 
 @onready var _animated_sprite = $AnimatedSprite2D
 
