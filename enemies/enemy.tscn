@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rou1io4c6lci"]
 
 [ext_resource type="Script" uid="uid://d1gl4rd0i8ijq" path="res://enemies/enemy.gd" id="1_7frlh"]
-[ext_resource type="PackedScene" uid="uid://0tq1gdelkg4g" path="res://player/experience_point/experience_point.tscn" id="2_orwns"]
+[ext_resource type="PackedScene" uid="uid://0tq1gdelkg4g" path="res://experience_point/experience_point.tscn" id="2_orwns"]
 [ext_resource type="Script" uid="uid://dnvcq0yhk01ud" path="res://nodes/health.gd" id="4_a6vjd"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_orwns"]

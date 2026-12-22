@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0tq1gdelkg4g"]
 
-[ext_resource type="Script" uid="uid://k3skmpq25osq" path="res://player/experience_point/experience_point.gd" id="1_va74o"]
+[ext_resource type="Script" uid="uid://k3skmpq25osq" path="res://experience_point/experience_point.gd" id="1_va74o"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_82b0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1rre"]
