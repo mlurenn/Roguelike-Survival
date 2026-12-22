@@ -74,7 +74,7 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 		Upgrade.Stat.PROJECTILE_AMOUNT:
 			$AutoWeapon.projectiles += int(upgrade.amount)
 		Upgrade.Stat.ATTACK_SPEED:
-			$AutoWeapon/Timer.wait_time -= upgrade.amount
+			$AutoWeapon/Timer.wait_time /= amount
 		Upgrade.Stat.ATTACK_RANGE:
 			$AutoWeapon.increase_range(amount)
 		Upgrade.Stat.PROJECTILE_PIERCING:
