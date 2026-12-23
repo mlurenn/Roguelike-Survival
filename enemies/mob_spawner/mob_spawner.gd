@@ -1,14 +1,14 @@
 extends Node2D
 
 
-@export var enemy_scene: PackedScene
+@export var enemies: Array[PackedScene]
 
 @onready var spawn_path = %PathFollow2D
 
 func _on_timer_timeout() -> void:
 		
 	# Create enemy
-	var new_enemy = enemy_scene.instantiate()
+	var new_enemy = enemies.pick_random().instantiate()
 	
 	# Pick random spot on the path
 	spawn_path.progress_ratio = randf()

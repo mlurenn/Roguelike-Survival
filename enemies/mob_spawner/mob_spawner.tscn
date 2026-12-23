@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bjrsjrtrwayru"]
 
 [ext_resource type="Script" uid="uid://dhofuu84gn7ji" path="res://enemies/mob_spawner/mob_spawner.gd" id="1_mwhkh"]
-[ext_resource type="PackedScene" uid="uid://rou1io4c6lci" path="res://enemies/enemy.tscn" id="2_vjse2"]
+[ext_resource type="PackedScene" uid="uid://c0st58qq0yd2d" path="res://enemies/melee_enemy/melee_enemy.tscn" id="2_go2kg"]
+[ext_resource type="PackedScene" uid="uid://de2mqhbd8ckjy" path="res://enemies/melee_enemy/fast_enemy.tscn" id="3_56s77"]
 
 [sub_resource type="Curve2D" id="Curve2D_g2els"]
 _data = {
@@ -11,7 +12,7 @@ point_count = 5
 
 [node name="MobSpawner" type="Node2D" unique_id=1001257665]
 script = ExtResource("1_mwhkh")
-enemy_scene = ExtResource("2_vjse2")
+enemies = Array[PackedScene]([ExtResource("2_go2kg"), ExtResource("3_56s77")])
 
 [node name="Path2D" type="Path2D" parent="." unique_id=310790672]
 curve = SubResource("Curve2D_g2els")
